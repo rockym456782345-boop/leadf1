@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Dashboard</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+  <div class="max-w-7xl mx-auto p-6">
+    <h1 class="text-3xl font-semibold mb-6">Lead Dashboard</h1>
+
+    <!-- Filters -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+
+      <select id="filterBuyerType" class="p-2 border rounded">
+        <option value="">All Buyer Types</option>
+        <option value="hotel">Hotels</option>
+        <option value="wholesale">Wholesalers</option>
+        <option value="factory">Factories</option>
+        <option value="retail">Retail Stores</option>
+      </select>
+
+      <select id="filterProduct" class="p-2 border rounded">
+        <option value="">All Products</option>
+        <option value="towels">Towels</option>
+        <option value="bedsheets">Bedsheets</option>
+        <option value="blankets">Blankets</option>
+        <option value="pillows">Pillows</option>
+        <option value="cotton bales">Cotton Bales</option>
+        <option value="fibers">Fibers</option>
+      </select>
+
+      <input id="filterMinScore" type="number" placeholder="Min Score"
+             class="p-2 border rounded" />
+
+      <input id="filterSearch" type="text" placeholder="Search domain..."
+             class="p-2 border rounded" />
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white shadow rounded">
+      <table class="w-full text-left" id="leadsTable">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3 cursor-pointer">Domain</th>
+            <th class="p-3">Buyer Type</th>
+            <th class="p-3">Products</th>
+            <th class="p-3 cursor-pointer">Score</th>
+            <th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Sidebar / Modal -->
+    <div id="detailsModal" 
+         class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+      <div class="bg-white p-6 rounded-lg w-1/2 shadow">
+        <h2 class="text-2xl font-semibold mb-4">Lead Details</h2>
+
+        <div id="detailsContent"></div>
+
+        <button onclick="closeModal()" 
+                class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+          Close
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- App Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
